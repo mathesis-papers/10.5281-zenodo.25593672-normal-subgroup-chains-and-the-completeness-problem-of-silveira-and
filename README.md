@@ -5,13 +5,15 @@
 We answer Silveira and Contreras Rojas's Problem 3.14 (arXiv:2611.17525v1, p. 8) by showing that a finite group has a complete generalized power graph exactly when its normal subgroups form a chain. For arbitrary groups the additional condition is generalized torsion, which follows even from completeness after deleting the identity. We give a sharp lower bound on the number of missing edges when two normal subgroups are incomparable.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25593673](https://doi.org/10.5281/zenodo.25593673)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25593672](https://doi.org/10.5281/zenodo.25593672)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [silveira-contreras-2026-complete-powergraph](https://mathesis-omega-research.apps.chrono-ai.fun/papers/silveira-contreras-2026-complete-powergraph?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Normal subgroup chains and the completeness problem of Silveira and Contreras Rojas for generalized power graphs. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/silveira-contreras-2026-complete-powergraph?version=3
+Haobo Ma, Wenlin Zhang (2026). Normal subgroup chains and the completeness problem of Silveira and Contreras Rojas for generalized power graphs. Mathesis, version 3. https://doi.org/10.5281/zenodo.25593673
 
 ## Statement progress
 
