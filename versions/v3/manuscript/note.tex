@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Normal subgroup chains and the completeness problem of Silveira and Contreras Rojas for generalized power graphs},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Generalized power graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Normal subgroup chains and the completeness problem of Silveira and Contreras Rojas for generalized power graphs}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Silveira and Contreras Rojas's Problem~3.14
+(arXiv:2611.17525v1, p.~8) by showing that a finite group has a complete
+generalized power graph exactly when its normal subgroups form a chain.
+For arbitrary groups the additional condition is generalized torsion,
+which follows even from completeness after deleting the identity.
+We give a sharp lower bound on the number of missing edges when two
+normal subgroups are incomparable.
+\end{abstract}
+
+\section{Products of conjugates}
+
+Silveira and Contreras Rojas \cite[Problem~3.14, p.~8]{SC} ask
+\textquotedblleft Can we characterize all finite groups $G$ for which
+$P_\bullet(G)$ is complete?\textquotedblright\ The normal subgroups must form a chain, and this suffices.
+For finite groups the first step relates products of conjugates to normal closure \cite[Lemma~2.1(5), pp.~2--3]{SC}.
+The second, stated by Ellis, Hachtman, Schneider and Thomas
+\cite[Lemma~2.2, p.~2]{EH}, reduces comparison of normal subgroups
+to comparison of normal closures of single elements. Their
+acknowledgements credit Allsup and Kaye \cite{AK} for earlier work
+on the normal subgroups of nonstandard groups.
+
+For $x$ in a group $G$, write $x^G=\{g^{-1}xg:g\in G\}$,
+$N_x=\langle x^G\rangle$ and
+\[
+ S_x=\{a_1\cdots a_k:k\ge1,\ a_i\in x^G\}.
+\]
+Thus $N_x$ is the least normal subgroup containing $x$. Following
+\cite[\S1, p.~1]{SC}, the generalized power graph $P_\bullet(G)$ has
+vertex set $G$, with distinct $x,y$ adjacent if $y\in S_x$ or $x\in S_y$.
+Deleting $1$ gives the proper graph $P_\bullet^*(G)$. A graph is complete
+if every two distinct vertices are adjacent, including vacuously when
+there are fewer than two vertices. A group has \emph{generalized torsion}
+if $1\in S_x$ for every $x$.
+
+Silveira and Contreras Rojas \cite[p.~3, before Lemma~2.2]{SC} observe
+that full completeness forces generalized torsion and that, under
+generalized torsion, the two graphs are complete simultaneously.
+The pair $x,x^{-1}$ detects generalized torsion even in the proper graph.
+
+\begin{theorem}\label{main}
+For any group $G$ the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item The full generalized power graph $P_\bullet(G)$ is complete.
+\item The proper generalized power graph $P_\bullet^*(G)$ is complete.
+\item $G$ has generalized torsion and its normal subgroups form a chain.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Clearly (1) implies (2). Assume (2). If $x=x^{-1}$, then $x^2=1$.
+Otherwise $x$ and $x^{-1}$ are distinct nonidentity vertices. Adjacency
+gives $x^{-1}\in S_x$ or $x\in S_{x^{-1}}$. Inverting the product in
+the second case gives the first, since inversion reverses the factors
+and takes each conjugate of $x^{-1}$ to a conjugate of $x$.
+Multiplication by $x$ gives $1\in S_x$.
+
+If normal subgroups $A,B$ were incomparable, we could choose
+$x\in A\setminus B$ and $y\in B\setminus A$. Both are nonidentity,
+and $S_x\subseteq A$, $S_y\subseteq B$ exclude both directions of
+adjacency. This proves (3).
+
+Assume (3). We claim $S_x=N_x$. For $x=1$ this is immediate.
+Otherwise write $1=a_1\cdots a_k$ with $a_i\in x^G$.
+Since $k\ge2$, the inverse $a_1^{-1}=a_2\cdots a_k$ lies in $S_x$.
+Conjugating gives every inverse of a conjugate of $x$ in $S_x$.
+Closure under multiplication now proves the claim. Thus
+\[
+ y\in S_x\quad\Longleftrightarrow\quad N_y\le N_x.
+\]
+The chain condition gives adjacency for every distinct pair.
+\end{proof}
+
+\section{Finite groups}
+
+\begin{corollary}[Problem 3.14]\label{finite}
+For a finite group $G$, the generalized power graph $P_\bullet(G)$ is complete if and only if
+the normal subgroups of $G$ form a chain. Equivalently, every nontrivial
+quotient of $G$, including $G$ itself when nontrivial, has a unique
+minimal nontrivial normal subgroup.
+\end{corollary}
+\begin{proof}
+Every element has finite order, so $x^{|x|}=1$ supplies generalized
+torsion. Theorem~\ref{main} gives the first assertion. A chain passes
+to quotients by taking inverse images, and a finite nonempty chain
+has a least element. Conversely, incomparable normal subgroups $A,B$
+give nontrivial normal subgroups with trivial intersection in
+$G/(A\cap B)$. Each contains a minimal nontrivial normal subgroup of
+that quotient by finiteness, so these minimal subgroups are distinct.
+\end{proof}
+
+\begin{proposition}\label{bound}
+Let $A,B$ be incomparable normal subgroups of a finite group $G$,
+and set $I=A\cap B$. The generalized power graph of $G$ has at least
+\[
+  (|A|-|I|)(|B|-|I|)
+\]
+missing edges. Equality holds for a cyclic group of order $pq$ with
+distinct primes $p,q$ and subgroups $A,B$ of orders $p,q$.
+\end{proposition}
+\begin{proof}
+Every pair with one end in $A\setminus B$ and the other in $B\setminus A$
+is a missing edge by the argument of Theorem~\ref{main}. The sets are
+disjoint, so each such edge is counted once. In the cyclic example the
+remaining vertices are the identity and the generators, all adjacent
+to every other vertex. Each of $A$ and $B$ induces a complete graph.
+\end{proof}
+
+\section{Subgroups and quotients}
+
+Write $C_n$ for the cyclic group of order $n$. A section of a group
+is a quotient of one of its subgroups. In each subgroup we compute
+conjugates within that subgroup.
+
+\begin{corollary}\label{sections}
+Every subgroup of a finite group $G$ has complete generalized power
+graph if and only if no section of $G$ is isomorphic to $C_p\times C_q$
+for primes $p,q$, possibly equal.
+\end{corollary}
+\begin{proof}
+Completeness passes to quotients by Corollary~\ref{finite}, as also
+follows from \cite[Lemma~2.2(2), pp.~3--4]{SC} for the proper graph
+and Theorem~\ref{main}. The two factors of $C_p\times C_q$ are
+incomparable normal subgroups, so this section precludes completeness
+on every subgroup.
+
+Conversely, suppose $H\le G$ has incomplete graph. Choose incomparable
+normal subgroups $A,B$ of $H$. In $H/(A\cap B)$ their images are
+nontrivial with trivial intersection. They commute since their
+commutators lie in both. Elements of prime order, one from each image,
+generate a subgroup isomorphic to $C_p\times C_q$. Its inverse image
+in $H$ gives the required section upon division by $A\cap B$.
+\end{proof}
+
+\begin{corollary}[Compare {\cite[Proposition~3.11(2), p.~7]{SC}}]
+A finite group $G$ has incomplete generalized power graph but complete
+generalized power graphs on all proper subgroups and all quotients by
+nontrivial normal subgroups if and only if $G\simeq C_p\times C_q$
+for primes $p,q$, allowing $p=q$.
+\end{corollary}
+\begin{proof}
+Apply the construction in Corollary~\ref{sections} with $H=G$.
+The inverse image must equal $G$, since every quotient of a proper
+subgroup has complete graph. Thus $G/(A\cap B)\simeq C_p\times C_q$
+has incomplete graph, so the quotient hypothesis forces $A\cap B=1$.
+Conversely, the product has incomparable normal factors and every
+proper subgroup or proper quotient has prime order or is trivial.
+\end{proof}
+
+\paragraph{Formal scope.}
+The \href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Combinatorics/Graph/PowerGraphs/SilveiraContrerasCompletePowerGraph.lean}{Lean formalization}
+proves the finite full-graph equivalence in the first sentence of
+Corollary~\ref{finite}. The arbitrary-group criterion, quotient test,
+edge bound and section results have written proofs here.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{AK} J. Allsup and R. Kaye,
+\href{https://doi.org/10.1007/s00153-006-0030-2}{\emph{Normal subgroups of nonstandard symmetric and alternating groups}},
+Arch. Math. Logic \textbf{46} (2007), 107--121.
+\bibitem{EH} P. Ellis, S. Hachtman, S. Schneider and S. Thomas,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1619-01.pdf}{\emph{Ultraproducts of finite alternating groups}},
+RIMS K\^oky\^uroku \textbf{1619} (2008), 1--7.
+\bibitem{SC} D. Silveira and Y. Contreras Rojas,
+\emph{Generalized Power Graph of a Group}, 12 November 2026.
+\href{https://arxiv.org/abs/2611.17525v1}{arXiv:2611.17525v1}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
